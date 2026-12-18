@@ -45,19 +45,19 @@ function Header({ t, language, setLanguage }) {
   )
 }
 
-function Portrait({ paused }) {
+function Portrait() {
   return (
     <div className="portrait">
       <div className="portrait-scene">
         <div className="halo" aria-hidden="true" />
-        <OrbitArt paused={paused} />
+        <OrbitArt />
         <img className="portrait-image" src="/hero-aysu.png" alt="" width="700" height="875" fetchPriority="high" />
       </div>
     </div>
   )
 }
 
-function Home({ t, paused, toggleMotion }) {
+function Home({ t }) {
   return (
     <>
       <section className="hero">
@@ -71,11 +71,11 @@ function Home({ t, paused, toggleMotion }) {
               <Link className="button quiet" to="/contact">{t.nav[4]}<ArrowRight size={17} /></Link>
             </div>
           </div>
-          <Portrait paused={paused} />
+          <Portrait />
           <a className="scroll-link" href="#selected-work" aria-label={t.workTitle}><ArrowDown size={16} /></a>
         </div>
       </section>
-      <Ecosystem t={t} paused={paused} toggleMotion={toggleMotion} />
+      <Ecosystem t={t} />
       <section id="selected-work" className="wrap section work-preview">
         <div className="section-title"><h2>{t.workTitle}</h2><Link className="text-link" to="/portfolio">{t.nav[1]}<ArrowUpRight size={17} /></Link></div>
         <ProjectGrid t={t} items={projects.slice(0, 3)} />
@@ -126,11 +126,11 @@ function Skills({ t }) {
   )
 }
 
-function About({ t, paused }) {
+function About({ t }) {
   return (
     <section className="wrap inner-page about-page">
       <div><PageTitle title={t.aboutTitle}>{t.about}</PageTitle><Link className="text-link" to="/skills">{t.skillsTitle}<ArrowRight size={17} /></Link></div>
-      <Portrait paused={paused} />
+      <Portrait />
     </section>
   )
 }
@@ -194,10 +194,6 @@ function Contact({ t }) {
 }
 
 function App() {
-  const [paused, setPaused] = useState(false)
-  function toggleMotion() {
-    setPaused(current => !current)
-  }
   const [language, setLanguage] = useState(() => localStorage.getItem('aisu-language') === 'en' ? 'en' : 'az')
   const t = translations[language]
   const { pathname } = useLocation()
@@ -215,10 +211,10 @@ function App() {
       <Header t={t} language={language} setLanguage={setLanguage} />
       <main id="main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<Home t={t} paused={paused} toggleMotion={toggleMotion} />} />
+          <Route path="/" element={<Home t={t} />} />
           <Route path="/portfolio" element={<Portfolio t={t} />} />
           <Route path="/skills" element={<Skills t={t} />} />
-          <Route path="/about" element={<About t={t} paused={paused} />} />
+          <Route path="/about" element={<About t={t} />} />
           <Route path="/contact" element={<Contact t={t} />} />
           <Route path="*" element={<section className="wrap inner-page"><PageTitle title={t.missing} /><Link className="text-link" to="/">{t.nav[0]}<ArrowRight size={17} /></Link></section>} />
         </Routes>

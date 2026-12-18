@@ -1,23 +1,17 @@
 import { useEffect, useRef } from 'react'
 
-export default function OrbitArt({ paused }) {
+export default function OrbitArt() {
   const canvas = useRef(null)
-
-  const scene = useRef(null)
-  const playback = useRef(paused)
-  useEffect(() => {
-    playback.current = paused
-    scene.current?.setPaused(paused)
-  }, [paused])
 
   useEffect(() => {
     let disposed = false
+    let cleanup
     import('./orbitScene').then(({ mountScene }) => {
-      if (!disposed) scene.current = mountScene(canvas.current, playback.current)
+      if (!disposed) cleanup = mountScene(canvas.current)
     })
     return () => {
       disposed = true
-      scene.current?.dispose()
+      cleanup?.()
     }
   }, [])
 

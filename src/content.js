@@ -42,8 +42,6 @@ export const tools = [
 export const translations = {
   az: {
     ecosystem: 'Yaradıcı AI ekosistemim',
-    pause: 'Hərəkəti dayandır',
-    play: 'Hərəkəti başlat',
     nav: ['Ana səhifə', 'Portfolio', 'Bacarıqlar', 'Haqqımda', 'Əlaqə'],
     skip: 'Məzmuna keç',
     role: 'AI kontent yaradıcısı · Motion dizayner',
@@ -75,8 +73,6 @@ export const translations = {
   },
   en: {
     ecosystem: 'Creative AI ecosystem',
-    pause: 'Pause animation',
-    play: 'Play animation',
     nav: ['Home', 'Portfolio', 'Skills', 'About', 'Contact'],
     skip: 'Skip to content',
     role: 'AI content creator · Motion designer',

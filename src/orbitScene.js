@@ -28,7 +28,7 @@ function chrome() {
   })
 }
 
-export function mountScene(canvas, paused) {
+export function mountScene(canvas) {
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true })
   if (!context) {
     canvas.classList.add('orbit-fallback')
@@ -98,12 +98,11 @@ export function mountScene(canvas, paused) {
     cancelAnimationFrame(frame)
     last = 0
     if (!inView || document.hidden) return
-    if (paused) draw()
-    else frame = requestAnimationFrame(animate)
+    frame = requestAnimationFrame(animate)
   }
 
   function move(event) {
-    if (event.pointerType !== 'mouse' || paused) return
+    if (event.pointerType !== 'mouse') return
     const bounds = parent.getBoundingClientRect()
     target = ((event.clientX - bounds.left) / bounds.width - .5) * 1.6
   }
@@ -136,11 +135,5 @@ export function mountScene(canvas, paused) {
     renderer.dispose()
   }
 
-  return {
-    dispose,
-    setPaused(value) {
-      paused = value
-      sync()
-    },
-  }
+  return dispose
 }

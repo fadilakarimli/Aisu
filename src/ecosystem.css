@@ -8,7 +8,7 @@
     radial-gradient(ellipse at 94% 10%, #20356c66, transparent 50%), #0f0c1c;
 }
 .ecosystem .section-title { align-items: center; margin-bottom: clamp(16px, 2vw, 32px); }
-.playback, .tool-orb {
+.tool-orb {
   display: grid;
   place-items: center;
   padding: 0;
@@ -17,8 +17,6 @@
   color: #d8c4ff;
   background: #231935;
 }
-.playback { width: 42px; height: 42px; flex: none; }
-.playback:hover { background: #463064; }
 .universe {
   --tilt: 34deg;
   width: min(96vw, 960px);
@@ -113,7 +111,7 @@
 }
 .tool-orb:is(:hover, :focus-visible) { border-color: white; }
 .tool-orb:is(:hover, :focus-visible) span { opacity: 1; }
-.universe:is([data-paused=true], :has(.tool-orb:focus-visible)) :is(.track, .satellite) { animation-play-state: paused; }
+.universe:has(.tool-orb:focus-visible) :is(.track, .satellite) { animation-play-state: paused; }
 @media (hover: hover) {
   .universe:has(.tool-orb:hover) :is(.track, .satellite) { animation-play-state: paused; }
 }

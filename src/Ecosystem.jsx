@@ -1,6 +1,6 @@
 import {
-  BrainCog, Brush, Clapperboard, Image, MessageSquareText, Pause, PenTool,
-  Play, Sparkles, Video, WandSparkles,
+  BrainCog, Brush, Clapperboard, Image, MessageSquareText, PenTool,
+  Sparkles, Video, WandSparkles,
 } from 'lucide-react'
 import { tools } from './content'
 import './ecosystem.css'
@@ -23,17 +23,13 @@ const links = {
   Veo: 'https://deepmind.google/models/veo/',
 }
 
-export default function Ecosystem({ t, paused, toggleMotion }) {
+export default function Ecosystem({ t }) {
   return (
     <section className="ecosystem" aria-labelledby="ecosystem-title">
       <div className="wrap section-title">
         <h2 id="ecosystem-title">{t.ecosystem}</h2>
-        <button className="playback" aria-label={paused ? t.play : t.pause}
-          onClick={toggleMotion}>
-          {paused ? <Play size={18} /> : <Pause size={18} />}
-        </button>
       </div>
-      <div className="universe" data-paused={paused}>
+      <div className="universe">
         <img className="core" src="/avatar-aysu.png" alt="Aysu Veysova" loading="lazy" />
         {tools.map((group, ring) => (
           <div key={group[0]} className={'plane plane-' + ring}>
