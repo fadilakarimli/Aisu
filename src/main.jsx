@@ -194,13 +194,9 @@ function Contact({ t }) {
 }
 
 function App() {
-  const [paused, setPaused] = useState(() => {
-    const saved = localStorage.getItem('aisu-motion')
-    return saved ? saved === 'paused' : matchMedia('(prefers-reduced-motion: reduce)').matches
-  })
+  const [paused, setPaused] = useState(false)
   function toggleMotion() {
-    localStorage.setItem('aisu-motion', paused ? 'playing' : 'paused')
-    setPaused(!paused)
+    setPaused(current => !current)
   }
   const [language, setLanguage] = useState(() => localStorage.getItem('aisu-language') === 'en' ? 'en' : 'az')
   const t = translations[language]
