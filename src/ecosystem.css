@@ -106,8 +106,8 @@
   opacity: 0;
   pointer-events: none;
 }
-.tool-orb:is(:hover, :focus-visible, [aria-pressed=true]) { border-color: white; }
-.tool-orb:is(:hover, :focus-visible, [aria-pressed=true]) span { opacity: 1; }
+.tool-orb:is(:hover, :focus-visible) { border-color: white; }
+.tool-orb:is(:hover, :focus-visible) span { opacity: 1; }
 .universe:is([data-paused=true], :has(.tool-orb:focus-visible)) :is(.track, .satellite) { animation-play-state: paused; }
 @media (hover: hover) {
   .universe:has(.tool-orb:hover) :is(.track, .satellite) { animation-play-state: paused; }
