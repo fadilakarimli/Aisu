@@ -1,3 +1,5 @@
+import OrbitArt from './OrbitArt'
+import Ecosystem from './Ecosystem'
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/space-grotesk'
 import { useEffect, useRef, useState } from 'react'
@@ -43,36 +45,19 @@ function Header({ t, language, setLanguage }) {
   )
 }
 
-function tilt(event) {
-  if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const element = event.currentTarget
-  const { left, top, width, height } = element.getBoundingClientRect()
-  element.style.setProperty('--rx', (6 - (event.clientY - top) / height * 12) + 'deg')
-  element.style.setProperty('--ry', ((event.clientX - left) / width * 14 - 7) + 'deg')
-}
-
-function resetTilt(event) {
-  event.currentTarget.style.removeProperty('--rx')
-  event.currentTarget.style.removeProperty('--ry')
-}
-
-function Portrait() {
+function Portrait({ paused }) {
   return (
-    <div className="portrait" onPointerMove={tilt} onPointerLeave={resetTilt}>
+    <div className="portrait">
       <div className="portrait-scene">
         <div className="halo" aria-hidden="true" />
-        <div className="orbit orbit-outer" aria-hidden="true"><i /></div>
-        <div className="orbit orbit-inner" aria-hidden="true"><i /></div>
-        <div className="spark spark-a" aria-hidden="true">✦</div>
-        <div className="spark spark-b" aria-hidden="true">✧</div>
-        <div className="spark spark-c" aria-hidden="true">✦</div>
-        <div className="portrait-float"><img src="/hero-aysu.png" alt="" width="700" height="875" fetchPriority="high" /></div>
+        <OrbitArt paused={paused} />
+        <img className="portrait-image" src="/hero-aysu.png" alt="" width="700" height="875" fetchPriority="high" />
       </div>
     </div>
   )
 }
 
-function Home({ t }) {
+function Home({ t, paused, toggleMotion }) {
   return (
     <>
       <section className="hero">
@@ -86,10 +71,11 @@ function Home({ t }) {
               <Link className="button quiet" to="/contact">{t.nav[4]}<ArrowRight size={17} /></Link>
             </div>
           </div>
-          <Portrait />
+          <Portrait paused={paused} />
           <a className="scroll-link" href="#selected-work" aria-label={t.workTitle}><ArrowDown size={16} /></a>
         </div>
       </section>
+      <Ecosystem t={t} paused={paused} toggleMotion={toggleMotion} />
       <section id="selected-work" className="wrap section work-preview">
         <div className="section-title"><h2>{t.workTitle}</h2><Link className="text-link" to="/portfolio">{t.nav[1]}<ArrowUpRight size={17} /></Link></div>
         <ProjectGrid t={t} items={projects.slice(0, 3)} />
@@ -140,11 +126,11 @@ function Skills({ t }) {
   )
 }
 
-function About({ t }) {
+function About({ t, paused }) {
   return (
     <section className="wrap inner-page about-page">
       <div><PageTitle title={t.aboutTitle}>{t.about}</PageTitle><Link className="text-link" to="/skills">{t.skillsTitle}<ArrowRight size={17} /></Link></div>
-      <Portrait />
+      <Portrait paused={paused} />
     </section>
   )
 }
@@ -208,6 +194,14 @@ function Contact({ t }) {
 }
 
 function App() {
+  const [paused, setPaused] = useState(() => {
+    const saved = localStorage.getItem('aisu-motion')
+    return saved ? saved === 'paused' : matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+  function toggleMotion() {
+    localStorage.setItem('aisu-motion', paused ? 'playing' : 'paused')
+    setPaused(!paused)
+  }
   const [language, setLanguage] = useState(() => localStorage.getItem('aisu-language') === 'en' ? 'en' : 'az')
   const t = translations[language]
   const { pathname } = useLocation()
@@ -225,10 +219,10 @@ function App() {
       <Header t={t} language={language} setLanguage={setLanguage} />
       <main id="main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<Home t={t} />} />
+          <Route path="/" element={<Home t={t} paused={paused} toggleMotion={toggleMotion} />} />
           <Route path="/portfolio" element={<Portfolio t={t} />} />
           <Route path="/skills" element={<Skills t={t} />} />
-          <Route path="/about" element={<About t={t} />} />
+          <Route path="/about" element={<About t={t} paused={paused} />} />
           <Route path="/contact" element={<Contact t={t} />} />
           <Route path="*" element={<section className="wrap inner-page"><PageTitle title={t.missing} /><Link className="text-link" to="/">{t.nav[0]}<ArrowRight size={17} /></Link></section>} />
         </Routes>
