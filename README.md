@@ -12,13 +12,13 @@ Node.js 24 ilə `npm ci` işlət. Bir terminalda `npm run dev:api`, digərində 
 
 Saytın `/admin` ünvanında `ADMIN_PASSWORD` ilə daxil ol. Portfolio bölməsində layihənin adını, keçidini, üz qabığını və sırasını dəyiş. İlk üç layihə ana səhifəyə çıxır. JPG, PNG və WebP faylları brauzerdə kiçildilir və MongoDB-də saxlanır. Bacarıqlar bölməsində ad, kateqoriya, ikon və keçid seç. Əlavə bacarıqlar orbit dolduqda onun altında görünür.
 
-“Saxla və yayımla” düyməsi, sıra oxları və silmə təsdiqi dəyişiklikləri dərhal bazaya yazır. Açıq səhifələr yenilikləri hər 10 saniyədən bir və brauzerə qayıdanda yoxlayır. Panel sessiyası 8 saat qüvvədədir.
+“Saxla və yayımla” düyməsi, sıra oxları və silmə təsdiqi dəyişiklikləri dərhal bazaya yazır. Açıq səhifələr yenilikləri hər 5 saniyədən bir və brauzerə qayıdanda yoxlayır. Panel sessiyası 8 saat qüvvədədir.
 
 | Dəyişən | Dəyər |
 | --- | --- |
 | `MONGODB_URI` | MongoDB Atlas bağlantı sətri |
 | `MONGODB_DB` | Verilənlər bazasının adı. Standart dəyər `aisu` |
-| `ADMIN_PASSWORD` | Ən azı 16 simvolluq unikal admin parolu |
+| `ADMIN_PASSWORD` | Scrypt ilə yaradılmış `scrypt:saltHex:keyHex` dəyəri (16 bayt salt, 64 bayt açar) və ya ən azı 16 simvolluq əvvəlki parol |
 | `RESEND_API_KEY` | Resend göndəriş açarı |
 | `CONTACT_FROM` | Resend-də təsdiqlənmiş göndərici ünvanı |
 | `CONTACT_TO` | Bildirişləri alan e-poçt ünvanı |

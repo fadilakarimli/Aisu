@@ -1,5 +1,6 @@
 import express from 'express'
-import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto'
+import { promisify } from 'node:util'
 import { getDatabase } from '../database.js'
 import { initialContent } from '../src/initialContent.js'
 
@@ -12,6 +13,19 @@ const cookieOptions = {
   path: '/api/content',
 }
 const hash = value => createHash('sha256').update(value).digest('hex')
+const deriveKey = promisify(scrypt)
+
+async function verifyPassword(password) {
+  if (typeof password !== 'string') return false
+  const stored = process.env.ADMIN_PASSWORD
+  if (!stored.startsWith('scrypt:')) {
+    return timingSafeEqual(Buffer.from(hash(password)), Buffer.from(hash(stored)))
+  }
+  const match = /^scrypt:([a-f0-9]{32}):([a-f0-9]{128})$/.exec(stored)
+  if (!match) return false
+  const key = await deriveKey(password, Buffer.from(match[1], 'hex'), 64)
+  return timingSafeEqual(key, Buffer.from(match[2], 'hex'))
+}
 const sessionId = token => createHmac('sha256', process.env.ADMIN_PASSWORD).update(token).digest('hex')
 const seedImages = new Set(initialContent.projects.map(item => item.image))
 const imagePath = '/api/content?image='
@@ -74,7 +88,7 @@ app.post('/api/content', express.json({ limit: '2kb' }), async (req, res) => {
   }, { upsert: true, returnDocument: 'after' })
   if (attempt.count > 10) return res.sendStatus(429)
   const password = req.body?.password
-  if (typeof password !== 'string' || !timingSafeEqual(Buffer.from(hash(password)), Buffer.from(hash(process.env.ADMIN_PASSWORD)))) {
+  if (!await verifyPassword(password)) {
     return res.sendStatus(401)
   }
   const token = randomBytes(32).toString('hex')
