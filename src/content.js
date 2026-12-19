@@ -5,42 +5,13 @@ export const socials = {
 
 export const publicEmail = 'veysovaaysu@gmail.com'
 
-export const projects = [
-  {
-    name: 'Code Academy',
-    slug: 'code-academy',
-    url: 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODYxMjY1Nzg5NjE2MjA3?story_media_id=3823518289796191902&igsh=cGw0NXk4am1pbWtt',
-  },
-  {
-    name: 'SİMA',
-    slug: 'sima',
-    url: 'https://www.instagram.com/reel/DSNXR8XiPlc/?igsh=emU1Y3JpYXkxdWMx',
-  },
-  {
-    name: 'Chipsim',
-    slug: 'chipsim',
-    url: 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTAyMTM5MzYzNzM3OTIx?story_media_id=3861505112032524387&igsh=b2NlaWpueTQwc2x4',
-  },
-  {
-    name: 'Saat Store',
-    slug: 'saat-store',
-    url: 'https://www.instagram.com/reel/DXZ2dwFDFLp/?igsh=cG14dGtzd3ltd2Zh',
-  },
-  {
-    name: 'Bee Burger',
-    slug: 'bee-burger',
-    url: 'https://www.instagram.com/s/aGlnaGxpZ2h0OjE3OTA3MTcyMjYwMjA0MjQ4?story_media_id=3815853676364112002&igsh=MTRmNG04OGhyOWdrdA==',
-  },
-]
-
-export const tools = [
-  ['ChatGPT', 'Gemini', 'Claude'],
-  ['Midjourney', 'Photoshop', 'Illustrator'],
-  ['After Effects', 'Kling', 'Veo'],
-]
-
 export const translations = {
   az: {
+    loading: 'Yüklənir…',
+    retrying: 'Məzmunu yükləmək olmur. Yenidən yoxlanılır…',
+    openProject: 'Layihəyə bax',
+    emptyProjects: 'Hələ layihə əlavə edilməyib.',
+    emptySkills: 'Hələ bacarıq əlavə edilməyib.',
     ecosystem: 'Yaradıcı AI ekosistemim',
     nav: ['Ana səhifə', 'Portfolio', 'Bacarıqlar', 'Haqqımda', 'Əlaqə'],
     skip: 'Məzmuna keç',
@@ -72,6 +43,11 @@ export const translations = {
     lang: 'Saytın dili',
   },
   en: {
+    loading: 'Loading…',
+    retrying: 'Unable to load content. Retrying…',
+    openProject: 'View project',
+    emptyProjects: 'No projects yet.',
+    emptySkills: 'No skills yet.',
     ecosystem: 'Creative AI ecosystem',
     nav: ['Home', 'Portfolio', 'Skills', 'About', 'Contact'],
     skip: 'Skip to content',

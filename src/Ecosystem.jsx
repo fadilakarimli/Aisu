@@ -2,28 +2,18 @@ import {
   BrainCog, Brush, Clapperboard, Image, MessageSquareText, PenTool,
   Sparkles, Video, WandSparkles,
 } from 'lucide-react'
-import { tools } from './content'
 import './ecosystem.css'
 
-const icons = [
-  [MessageSquareText, Sparkles, BrainCog],
-  [Brush, Image, PenTool],
-  [WandSparkles, Clapperboard, Video],
+export const icons = [
+  MessageSquareText, Sparkles, BrainCog,
+  Brush, Image, PenTool,
+  WandSparkles, Clapperboard, Video,
 ]
 
-const links = {
-  ChatGPT: 'https://chatgpt.com/',
-  Gemini: 'https://gemini.google.com/',
-  Claude: 'https://claude.ai/',
-  Midjourney: 'https://www.midjourney.com/',
-  Photoshop: 'https://www.adobe.com/products/photoshop.html',
-  Illustrator: 'https://www.adobe.com/products/illustrator.html',
-  'After Effects': 'https://www.adobe.com/products/aftereffects.html',
-  Kling: 'https://klingai.com/',
-  Veo: 'https://deepmind.google/models/veo/',
-}
-
-export default function Ecosystem({ t }) {
+export default function Ecosystem({ t, tools }) {
+  const rings = tools.map((group, index) => group.slice(0, [6, 9, 12][index]))
+  const extra = tools.flatMap((group, index) => group.slice(rings[index].length))
+  if (!tools.some(group => group.length)) return null
   return (
     <section className="ecosystem" aria-labelledby="ecosystem-title">
       <div className="wrap section-title">
@@ -31,18 +21,18 @@ export default function Ecosystem({ t }) {
       </div>
       <div className="universe">
         <img className="core" src="/avatar-aysu.png" alt="Aysu Veysova" loading="lazy" />
-        {tools.map((group, ring) => (
-          <div key={group[0]} className={'plane plane-' + ring}>
+        {rings.map((group, ring) => group.length > 0 && (
+          <div key={ring} className={'plane plane-' + ring}>
             <div className="track">
               {group.map((tool, index) => {
-                const Icon = icons[ring][index]
-                const angle = index * 120 + [35, 96, 155][ring]
+                const Icon = icons[tool.icon]
+                const angle = index * 360 / group.length + [35, 96, 155][ring]
                 return (
-                  <div className="spoke" key={tool} style={{ '--angle': angle + 'deg' }}>
+                  <div className="spoke" key={tool.id} style={{ '--angle': angle + 'deg' }}>
                     <div className="satellite">
-                      <a className="tool-orb" aria-label={tool} href={links[tool]}>
+                      <a className="tool-orb" aria-label={tool.name} href={tool.url || "/skills"}>
                         <Icon aria-hidden="true" />
-                        <span>{tool}</span>
+                        <span>{tool.name}</span>
                       </a>
                     </div>
                   </div>
@@ -52,6 +42,9 @@ export default function Ecosystem({ t }) {
           </div>
         ))}
       </div>
+      {extra.length > 0 && <div className="wrap extra-skills">
+        {extra.map(tool => <a key={tool.id} href={tool.url || '/skills'}>{tool.name}</a>)}
+      </div>}
     </section>
   )
 }

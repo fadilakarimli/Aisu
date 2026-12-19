@@ -6,12 +6,19 @@ Aysu Veysovanın React və Vite ilə hazırlanmış ikidilli portfoliosu. Expres
 
 Node.js 24 ilə `npm ci` işlət. Bir terminalda `npm run dev:api`, digərində `npm run dev` işlət və [localhost:5173](http://127.0.0.1:5173/) ünvanını aç. Production build üçün `npm run build` işlət.
 
-Əlaqə formasını tam yoxlamaq üçün `.env.example` faylının surətini `.env` adı ilə saxla və server dəyişənlərini əlavə et.
+`.env` faylı yoxdursa, `.env.example` faylının surətini bu adla saxla. Dəyişənləri yenilədikdən sonra API-ni yenidən başlat. Lokal rejimdə `MONGODB_URI` boş olduqda ilk açılışda MongoDB endirilir və məlumatlar `.local/data` qovluğunda saxlanır. Atlas ayrıca bazadır. Lokal dəyişiklikləri saxlamaq üçün ilk yayımdan əvvəl `site` və `projectImages` kolleksiyalarını Atlas-a köçür.
+
+## Admin paneli
+
+Saytın `/admin` ünvanında `ADMIN_PASSWORD` ilə daxil ol. Portfolio bölməsində layihənin adını, keçidini, üz qabığını və sırasını dəyiş. İlk üç layihə ana səhifəyə çıxır. JPG, PNG və WebP faylları brauzerdə kiçildilir və MongoDB-də saxlanır. Bacarıqlar bölməsində ad, kateqoriya, ikon və keçid seç. Əlavə bacarıqlar orbit dolduqda onun altında görünür.
+
+“Saxla və yayımla” düyməsi, sıra oxları və silmə təsdiqi dəyişiklikləri dərhal bazaya yazır. Açıq səhifələr yenilikləri hər 10 saniyədən bir və brauzerə qayıdanda yoxlayır. Panel sessiyası 8 saat qüvvədədir.
 
 | Dəyişən | Dəyər |
 | --- | --- |
 | `MONGODB_URI` | MongoDB Atlas bağlantı sətri |
 | `MONGODB_DB` | Verilənlər bazasının adı. Standart dəyər `aisu` |
+| `ADMIN_PASSWORD` | Ən azı 16 simvolluq unikal admin parolu |
 | `RESEND_API_KEY` | Resend göndəriş açarı |
 | `CONTACT_FROM` | Resend-də təsdiqlənmiş göndərici ünvanı |
 | `CONTACT_TO` | Bildirişləri alan e-poçt ünvanı |

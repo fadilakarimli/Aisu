@@ -8,6 +8,7 @@
     radial-gradient(ellipse at 94% 10%, #20356c66, transparent 50%), #0f0c1c;
 }
 .ecosystem .section-title { align-items: center; margin-bottom: clamp(16px, 2vw, 32px); }
+.extra-skills { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; padding-bottom: 36px; overflow-wrap: anywhere; }
 .tool-orb {
   display: grid;
   place-items: center;

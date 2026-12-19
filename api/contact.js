@@ -1,25 +1,9 @@
 import express from 'express'
-import { MongoClient } from 'mongodb'
+import { getDatabase } from '../database.js'
 
 const app = express()
 app.disable('x-powered-by')
 app.use(express.json({ limit: '12kb' }))
-
-let connection
-function getDatabase() {
-  if (!connection) {
-    const client = new MongoClient(process.env.MONGODB_URI, {
-      maxPoolSize: 5,
-      serverSelectionTimeoutMS: 5000,
-    })
-    connection = client.connect().catch(async (error) => {
-      connection = undefined
-      await client.close()
-      throw error
-    })
-  }
-  return connection.then((client) => client.db(process.env.MONGODB_DB || 'aisu'))
-}
 
 async function notify(inquiry) {
   const { RESEND_API_KEY, CONTACT_FROM, CONTACT_TO } = process.env

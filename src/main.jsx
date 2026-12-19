@@ -6,7 +6,9 @@ import { useEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowDown, ArrowRight, ArrowUpRight, Aperture, Clapperboard, Compass, DraftingCompass, Instagram, Linkedin, Mail, Menu, X } from 'lucide-react'
-import { projects, publicEmail, socials, tools, translations } from './content'
+import { publicEmail, socials, translations } from './content'
+import { useContent } from './useContent'
+import Admin from './Admin'
 import './styles.css'
 
 const paths = ['/', '/portfolio', '/skills', '/about', '/contact']
@@ -57,7 +59,7 @@ function Portrait() {
   )
 }
 
-function Home({ t }) {
+function Home({ t, projects, tools }) {
   return (
     <>
       <section className="hero">
@@ -75,10 +77,10 @@ function Home({ t }) {
           <a className="scroll-link" href="#selected-work" aria-label={t.workTitle}><ArrowDown size={16} /></a>
         </div>
       </section>
-      <Ecosystem t={t} />
+      <Ecosystem t={t} tools={tools} />
       <section id="selected-work" className="wrap section work-preview">
         <div className="section-title"><h2>{t.workTitle}</h2><Link className="text-link" to="/portfolio">{t.nav[1]}<ArrowUpRight size={17} /></Link></div>
-        <ProjectGrid t={t} items={projects.slice(0, 3)} />
+        <ProjectGrid t={t} items={projects?.slice(0, 3)} />
       </section>
       <section className="wrap section home-about">
         <div className="section-title"><h2>{t.aboutTitle}</h2></div>
@@ -90,16 +92,21 @@ function Home({ t }) {
 }
 
 function ProjectGrid({ t, items }) {
+  if (!items) return <p role="status">{t.contentStatus}</p>
+  if (!items.length) return <p>{t.emptyProjects}</p>
   return (
     <div className="project-grid">
-      {items.map(({ name, slug, url }) => (
-        <article className="project-card" key={slug}>
-          <External href={url} aria-label={name + ' — ' + t.instagram}>
-            <div className="project-art"><img src={'/work/' + slug + '.jpg'} alt="" loading="lazy" /></div>
-            <div className="project-caption"><div><h3>{name}</h3><span>{t.instagram}</span></div><ArrowUpRight size={21} /></div>
-          </External>
-        </article>
-      ))}
+      {items.map(({ id, name, image, url }) => {
+        const label = /(^|\.)instagram\.com$/.test(new URL(url).hostname) ? t.instagram : t.openProject
+        return (
+          <article className="project-card" key={id}>
+            <External href={url} aria-label={name + ' — ' + label}>
+              <div className="project-art"><img src={image} alt="" loading="lazy" /></div>
+              <div className="project-caption"><div><h3>{name}</h3><span>{label}</span></div><ArrowUpRight size={21} /></div>
+            </External>
+          </article>
+        )
+      })}
     </div>
   )
 }
@@ -108,18 +115,25 @@ function PageTitle({ title, children }) {
   return <div className="page-title"><h1>{title}</h1>{children && <p>{children}</p>}</div>
 }
 
-function Portfolio({ t }) {
+function Portfolio({ t, projects }) {
   return <section className="wrap inner-page"><PageTitle title={t.workTitle}>{t.workIntro}</PageTitle><ProjectGrid t={t} items={projects} /></section>
 }
 
-function Skills({ t }) {
+function Skills({ t, tools }) {
   return (
     <section className="wrap inner-page">
       <PageTitle title={t.skillsTitle}>{t.skillsIntro}</PageTitle>
       <div className="skill-grid">
+        {!tools.some(group => group.length) && <p role="status">{t.contentStatus || t.emptySkills}</p>}
         {tools.map((group, index) => {
+          if (!group.length) return null
           const Icon = skillIcons[index]
-          return <article className="panel skill" key={group[0]}><Icon /><h2>{t.skillGroups[index]}</h2><ul>{group.map((tool) => <li key={tool}>{tool}</li>)}</ul></article>
+          return <article className="panel skill" key={index}>
+            <Icon /><h2>{t.skillGroups[index]}</h2>
+            <ul>{group.map(tool => <li key={tool.id}>
+              {tool.url ? <External href={tool.url}>{tool.name}</External> : tool.name}
+            </li>)}</ul>
+          </article>
         })}
       </div>
     </section>
@@ -195,15 +209,24 @@ function Contact({ t }) {
 
 function App() {
   const [language, setLanguage] = useState(() => localStorage.getItem('aisu-language') === 'en' ? 'en' : 'az')
-  const t = translations[language]
   const { pathname } = useLocation()
+  const admin = /^\/admin\/?$/.test(pathname)
+  const content = useContent(admin)
+  const t = translations[language]
+  const publicText = { ...t, contentStatus: content?.unavailable ? t.retrying : !content ? t.loading : '' }
+  const tools = t.skillGroups.map((_, index) => content?.skills?.filter(skill => skill.category === index) || [])
   useEffect(() => {
     localStorage.setItem('aisu-language', language)
-    document.documentElement.lang = language
+    document.documentElement.lang = admin ? 'az' : language
+    if (admin) {
+      document.title = 'İdarəetmə — Aitheria'
+      return
+    }
     const section = t.nav[paths.indexOf(pathname)]
     document.title = pathname === '/' ? 'Aysu Veysova — Aitheria' : (section || t.missing) + ' — Aitheria'
-  }, [language, pathname, t])
+  }, [admin, language, pathname, t])
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  if (admin) return <Admin />
 
   return (
     <>
@@ -211,9 +234,9 @@ function App() {
       <Header t={t} language={language} setLanguage={setLanguage} />
       <main id="main" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<Home t={t} />} />
-          <Route path="/portfolio" element={<Portfolio t={t} />} />
-          <Route path="/skills" element={<Skills t={t} />} />
+          <Route path="/" element={<Home t={publicText} projects={content?.projects} tools={tools} />} />
+          <Route path="/portfolio" element={<Portfolio t={publicText} projects={content?.projects} />} />
+          <Route path="/skills" element={<Skills t={publicText} tools={tools} />} />
           <Route path="/about" element={<About t={t} />} />
           <Route path="/contact" element={<Contact t={t} />} />
           <Route path="*" element={<section className="wrap inner-page"><PageTitle title={t.missing} /><Link className="text-link" to="/">{t.nav[0]}<ArrowRight size={17} /></Link></section>} />
