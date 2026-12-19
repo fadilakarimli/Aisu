@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Aperture, ArrowDown, ArrowUp, ArrowUpRight, LogOut, Pencil, Plus, Trash2, X } from 'lucide-react'
 import { translations } from './content'
 import { icons } from './Ecosystem'
-import { requestContent } from './useContent'
+import { announcePublication, requestContent } from './useContent'
 import './admin.css'
 
 const categories = translations.az.skillGroups
@@ -169,6 +169,7 @@ export default function Admin() {
   function publish(items) {
     run(async () => {
       const result = await requestContent('PUT', { ...data, [section]: items })
+      announcePublication(result.revision)
       setData(result)
       setEditor(null)
       setNotice('Dəyişikliklər yayımlandı.')
